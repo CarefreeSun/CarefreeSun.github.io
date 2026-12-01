@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="{{ site.locale | default: 'en' }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {% include seo.html %}
+  <meta name="theme-color" content="#ffffff">
+  <link rel="stylesheet" href="{{ '/assets/css/homepage.css' | relative_url }}">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="site-name" href="{{ '/' | relative_url }}">Shaofan Sun<span class="site-name-cn" lang="zh">孙少凡</span></a>
+      <nav aria-label="Main navigation">
+        <a href="#about">About</a>
+        <a href="#publications">Publications</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="home-layout">
+    <aside class="profile" aria-label="Profile">
+      <img class="profile-photo" src="{{ '/images/' | append: site.author.avatar | relative_url }}" alt="{{ site.author.name | escape }}" width="192" height="192" fetchpriority="high">
+      <h1>Shaofan Sun<span lang="zh">孙少凡</span></h1>
+      <p class="profile-role">Ph.D. student</p>
+      <p class="profile-affiliation">School of Computer Science<br>Peking University</p>
+      <p class="profile-location">{{ site.author.location }}</p>
+      <div class="profile-links">
+        <a href="mailto:carefree_sun@stu.pku.edu.cn">Email</a>
+        <a href="https://github.com/{{ site.author.github }}">GitHub</a>
+        <a href="../images/wechat.jpg">WeChat</a>
+      </div>
+    </aside>
+    <div class="home-content">{{ content }}</div>
+  </main>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p>© {{ site.time | date: '%Y' }} Shaofan Sun</p>
+      <p><a href="{{ '/sitemap/' | relative_url }}">Sitemap</a><span aria-hidden="true"> · </span><a href="{{ '/feed.xml' | relative_url }}">Feed</a><span aria-hidden="true"> · </span><a href="http://github.com/{{ site.author.github }}">GitHub</a><span aria-hidden="true"> · </span>Powered by <a href="http://jekyllrb.com" rel="nofollow">Jekyll</a> &amp; <a href="https://github.com/academicpages/academicpages.github.io">AcademicPages</a>, a fork of <a href="https://mademistakes.com/work/minimal-mistakes-jekyll-theme/" rel="nofollow">Minimal Mistakes</a>.</p>
+    </div>
+  </footer>
+</body>
+</html>
