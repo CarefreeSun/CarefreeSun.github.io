@@ -22,6 +22,8 @@ Microsoft Research Asia
 
 # Publication
 
+**Shaofan Sun**, Jiahang Zhang, Wenhan Yang, Ling-Yu Duan, and Jiaying Liu. "Importance–Distortion Optimized Video Token Codec for Efficient Video MLLMs", Accepted by *AAAI Conference on Artificial Intelligence (AAAI)*, 2027.
+
 **Shaofan Sun**, Lilang Lin, Jiahang Zhang, Ling-Yu Duan, and Jiaying Liu. "Local Dimension Enhancement Representation Learning for Skeleton-Based Action Segmentation", *IEEE Trans. on Image Processing (TIP)*, vol. 35, pp. 3970-3983, 2026. [[paper]](https://ieeexplore.ieee.org/document/11481594) [[page]](https://carefreesun.github.io/LoDE_TIP_2026/)
 
 **Shaofan Sun**, Shuangming Ma, Han Chen, Ling-Yu Duan, and Jiaying Liu. "Enhanced Video Compression with Context-Aware Dynamic Neural Adapter", in Proceedings of *IEEE International Conference on Acoustics, Speech, and Signal Processing (ICASSP)*, **Oral**, May 2026. [[paper]](https://ieeexplore.ieee.org/document/11462603) [[page]](https://carefreesun.github.io/CAVC_ICASSP26/)
