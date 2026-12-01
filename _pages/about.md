@@ -9,7 +9,7 @@ redirect_from:
 ---
 
 I am a Ph.D. student at School of Computer Science in Peking University.
-I'm supervised by Prof. [Jiaying Liu](http://39.96.165.147/people/liujiaying.html) and Prof. [Ling-Yu Duan](https://cs.pku.edu.cn/info/1089/1654.htm) at the [STRUCT group](https://www.icst.pku.edu.cn/struct), [WICT](https://www.icst.pku.edu.cn/), PKU. Currently my research interest lies in Computer Vision, especially human action understanding and video compression for machine.
+I'm supervised by Prof. [Jiaying Liu](http://39.96.165.147/people/liujiaying.html) and Prof. [Ling-Yu Duan](https://cs.pku.edu.cn/info/1089/1654.htm) at the [STRUCT group](https://www.icst.pku.edu.cn/struct), [WICT](https://www.icst.pku.edu.cn/), PKU. Currently my research interest lies in Computer Vision, especially efficient video understanding for machine.
 
 # Education
 Peking University
