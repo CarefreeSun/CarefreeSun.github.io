@@ -51,6 +51,8 @@ Microsoft Research Asia
 
 Accepted by *AAAI Conference on Artificial Intelligence (AAAI)*, 2027.
 
+[[page]](https://carefreesun.github.io/VTC_AAAI_2027/)
+
 </article>
 
 <article class="publication" markdown="1">
