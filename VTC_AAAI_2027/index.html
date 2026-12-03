@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="VTC jointly optimizes video token importance and coding distortion for efficient video MLLMs. AAAI 2027, Shaofan Sun, Jiahang Zhang, Wenhan Yang, Ling-Yu Duan, and Jiaying Liu.">
+  <meta name="theme-color" content="#173a50">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="VTC — Importance-Distortion Optimized Video Token Codec">
+  <meta property="og:description" content="Joint token reduction and coding for efficient video MLLMs. AAAI 2027.">
+  <meta property="og:image" content="https://carefreesun.github.io/VTC_AAAI_2027/assets/framework.png">
+  <meta property="og:url" content="https://carefreesun.github.io/VTC_AAAI_2027/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://carefreesun.github.io/VTC_AAAI_2027/">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+  <title>VTC | AAAI 2027</title>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <nav class="nav-shell" aria-label="Main navigation">
+      <a class="wordmark" href="#top" aria-label="VTC project home"><svg viewBox="0 0 30 30" aria-hidden="true"><rect x="1" y="1" width="8" height="8" rx="2"/><rect x="11" y="1" width="8" height="8" rx="2"/><rect x="21" y="1" width="8" height="8" rx="2"/><rect x="1" y="11" width="8" height="8" rx="2"/><rect x="11" y="11" width="8" height="8" rx="2" class="token-light"/><rect x="21" y="11" width="8" height="8" rx="2" class="token-fade"/><rect x="1" y="21" width="8" height="8" rx="2"/><rect x="11" y="21" width="8" height="8" rx="2" class="token-fade"/><rect x="21" y="21" width="8" height="8" rx="2" class="token-fade"/></svg>VTC<span class="nav-divider"></span><span class="nav-conference">AAAI 2027</span></a>
+      <div class="nav-links"><a href="#overview">Overview</a><a href="#method">Method</a><a href="#results">Results</a><a href="#citation">Citation</a></div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero shell" id="top" aria-labelledby="paper-title">
+      <div class="venue">The 41st AAAI Conference on Artificial Intelligence <span>AAAI 2027</span></div>
+      <h1 id="paper-title"><span class="title-accent">Importance-Distortion Optimized</span><br>Video Token Codec<br><span class="title-last">for Efficient Video MLLMs</span></h1>
+      <p class="hero-description">Preserve what matters. Compress what remains.<br>A unified approach to token reduction and token coding.</p>
+      <div class="authors" aria-label="Authors">
+        <a href="https://carefreesun.github.io/" target="_blank" rel="noopener noreferrer">Shaofan Sun<sup>1</sup></a>
+        <a href="https://jhang2020.github.io/" target="_blank" rel="noopener noreferrer">Jiahang Zhang<sup>1</sup></a>
+        <a href="https://flyywh.github.io/" target="_blank" rel="noopener noreferrer">Wenhan Yang<sup>2</sup></a>
+        <a href="https://cs.pku.edu.cn/info/1089/1654.htm" target="_blank" rel="noopener noreferrer">Ling-Yu Duan<sup>1</sup></a>
+        <a href="https://www.icst.pku.edu.cn/english/people/ll/1201844icst1297386.htm" target="_blank" rel="noopener noreferrer">Jiaying Liu<sup>1</sup></a>
+      </div>
+      <p class="affiliations"><span><sup>1</sup> Peking University</span><span><sup>2</sup> Peng Cheng Laboratory</span></p>
+      <div class="resource-links" aria-label="Paper resources">
+        <a class="resource-button primary" href="./" data-resource="paper"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v5h4M9 12h6M9 16h6"/></svg>Paper</a>
+        <a class="resource-button" href="./" data-resource="supp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h10v14H8zM5 7H3v14h11v-2M11 7h4M11 11h4"/></svg>Supplementary</a>
+        <a class="resource-button" href="./" data-resource="code"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 7-5 5 5 5m8-10 5 5-5 5M14 4l-4 16"/></svg>Code</a>
+        <a class="resource-button" href="./" data-resource="arxiv"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 4 14 16M7 20l4-6M13 10l4-6"/></svg>arXiv</a>
+      </div>
+    </section>
+
+    <section class="teaser shell" aria-label="Video Token Codec framework">
+      <figure class="paper-figure framework-figure">
+        <button class="image-zoom" type="button" data-zoom="assets/framework.png" aria-label="Enlarge the Video Token Codec framework"><img src="assets/framework.png" alt="VTC pipeline: a vision encoder produces video tokens; saliency-novelty pruning selects tokens, dual quantization compresses them, and quantization feedback improves retention before LLM inference." width="1784" height="753" fetchpriority="high"></button>
+        <figcaption><strong>One codec, two complementary reductions.</strong> VTC shortens the visual sequence and reduces its coding cost, with quantization distortion fed back into token selection.</figcaption>
+      </figure>
+      <div class="key-results" aria-label="Selected token reduction results">
+        <div><span class="metric">10<span>%</span></span><span class="metric-label">visual tokens retained</span></div>
+        <div><span class="metric">97.9<span>%</span></span><span class="metric-label">of full-token average accuracy</span></div>
+        <div><span class="metric">8.3<span>%</span></span><span class="metric-label">of prefilling FLOPs</span></div>
+      </div>
+      <p class="metric-context">LLaVA-OneVision-7B · token reduction before coding · average accuracy across four benchmarks</p>
+    </section>
+
+    <section class="section shell overview" id="overview" aria-labelledby="overview-title">
+      <div class="section-heading"><p class="eyebrow">The central idea</p><h2 id="overview-title">Token importance meets<br>coding distortion.</h2></div>
+      <div class="abstract-copy">
+        <p class="lead">An important token is only useful if it survives compression.</p>
+        <p>Video multimodal large language models generate long sequences of high-dimensional visual tokens, creating substantial communication and inference overhead. Existing approaches typically optimize token reduction and token coding independently, even though coding distortion can corrupt the very tokens selected as important.</p>
+        <p>We introduce <strong>Video Token Codec (VTC)</strong>, a unified framework that couples importance-aware token selection with low-distortion coding. VTC preserves spatially salient and temporally novel tokens, compresses them with product and residual quantization, and uses <strong>Quantization-Feedback Retention (QFR)</strong> to favor tokens whose omission would be costly but whose quantized representations remain faithful.</p>
+        <p>Experiments on two video MLLM backbones and four benchmarks demonstrate favorable bitrate–accuracy trade-offs while substantially reducing token count and inference computation.</p>
+      </div>
+      <figure class="motivation-figure paper-figure">
+        <button class="image-zoom" type="button" data-zoom="assets/motivation.png" aria-label="Enlarge the importance-distortion motivation"><img src="assets/motivation.png" alt="Motivation diagram and MVBench rate-distortion plot: jointly balancing importance and distortion improves accuracy at low bitrate compared with separate token reduction and coding." width="883" height="463" loading="lazy"></button>
+        <figcaption>Optimize which tokens to keep together with how faithfully they can be coded.</figcaption>
+      </figure>
+    </section>
+
+    <div class="section-tint">
+      <section class="section shell" id="method" aria-labelledby="method-title">
+        <div class="section-heading horizontal"><div><p class="eyebrow">Inside the codec</p><h2 id="method-title">Select. Quantize. Feed back.</h2></div><p>Three connected components address spatial, temporal, and channel redundancy.</p></div>
+        <div class="method-grid">
+          <article class="method-item"><span class="method-tag">Token selection</span><h3>Saliency-Novelty<br>Pruning</h3><p>Keep spatially salient tokens at segment heads using feature norms. In subsequent frames, Optimal-Transport dual potentials identify tokens that are difficult to explain from the preceding frame.</p><div class="method-detail">Spatial saliency + temporal novelty</div></article>
+          <article class="method-item"><span class="method-tag">Token coding</span><h3>Dual<br>Quantization</h3><p>Project high-dimensional tokens into a compact latent space. Product quantization codes channel groups independently; successive residual stages refine the reconstruction.</p><div class="method-detail">Product quantization + residual refinement</div></article>
+          <article class="method-item"><span class="method-tag">Joint optimization</span><h3>Quantization-Feedback<br>Retention</h3><p>Estimate both the cost of omitting a token and the distortion introduced by quantization. Favor tokens that offer a greater benefit when transmitted in quantized form.</p><div class="method-detail">Importance informed by coding fidelity</div></article>
+        </div>
+        <div class="feedback-insight"><div><p class="eyebrow">The feedback criterion</p><h3>When is a token worth transmitting?</h3><p>A positive feedback gain means that coding the token introduces less distortion than omitting it under the temporal proxy. This gain complements the Optimal-Transport score.</p></div><div class="equation-block" aria-label="Feedback gain equals omission distortion minus quantization distortion"><div class="equation">δ<sub>t,j</sub> = d<sup>temp</sup><sub>t,j</sub> − d<sup>vq</sup><sub>t,j</sub></div><div class="equation-labels"><span>omission distortion</span><span>quantization distortion</span></div></div></div>
+      </section>
+    </div>
+
+    <section class="section shell" id="results" aria-labelledby="results-title">
+      <div class="section-heading horizontal"><div><p class="eyebrow">Experimental results</p><h2 id="results-title">Less bitrate.<br>Competitive understanding.</h2></div><p>Evaluated on MVBench, Video-MME, TUMTraf-QA, and TVBench, with LLaVA-OneVision-7B and LLaVA-Video-7B.</p></div>
+      <div class="figure-toolbar"><h3>Rate–distortion performance</h3><div class="tabs" role="tablist" aria-label="Rate-distortion backbone"><button id="tab-ov" role="tab" type="button" aria-selected="true" aria-controls="rd-ov" tabindex="0">LLaVA-OneVision</button><button id="tab-video" role="tab" type="button" aria-selected="false" aria-controls="rd-video" tabindex="-1">LLaVA-Video</button></div></div>
+      <div id="rd-ov" role="tabpanel" aria-labelledby="tab-ov"><figure class="paper-figure results-figure"><button class="image-zoom" type="button" data-zoom="assets/rd-onevision.png" aria-label="Enlarge LLaVA-OneVision rate-distortion results"><img src="assets/rd-onevision.png" alt="Rate-distortion plots for LLaVA-OneVision-7B on four benchmarks, comparing VTC, DCVC-RT, LaMoFC, DivPrune, VisionZip, AOT, and the original model." width="1833" height="481" loading="lazy"></button></figure></div>
+      <div id="rd-video" role="tabpanel" aria-labelledby="tab-video" hidden><figure class="paper-figure results-figure"><button class="image-zoom" type="button" data-zoom="assets/rd-video.png" aria-label="Enlarge LLaVA-Video rate-distortion results"><img src="assets/rd-video.png" alt="Rate-distortion plots for LLaVA-Video-7B on MVBench, Video-MME, TUMTraf-QA, and TVBench using the same baselines." width="1833" height="471" loading="lazy"></button></figure></div>
+      <p class="figure-note">Curves reproduced from the paper. Asterisks mark pruning baselines encoded with the same Dual Quantization module. Broken axes separate the low-bitrate region from higher-bitrate references. Select a figure to enlarge it.</p>
+
+      <div class="results-detail"><div class="section-heading"><p class="eyebrow">Token reduction</p><h3>Retain the accuracy.<br>Reduce the sequence.</h3><p>VTC preserves 97.9% of the full-token average accuracy on LLaVA-OneVision-7B with 10% token retention.</p></div>
+        <div class="table-panel"><div class="table-scroll" tabindex="0" role="region" aria-label="LLaVA-OneVision token reduction results"><table><caption>LLaVA-OneVision-7B · pruning-only comparison</caption><thead><tr><th scope="col">Method</th><th scope="col">Tokens</th><th scope="col">FLOPs</th><th scope="col">Avg. score</th></tr></thead><tbody><tr><th scope="row">Full-token model</th><td>100%</td><td>100%</td><td>55.9</td></tr><tr><th scope="row">DivPrune</th><td>10%</td><td>8.3%</td><td>53.1</td></tr><tr><th scope="row">VisionZip</th><td>10%</td><td>8.3%</td><td>51.3</td></tr><tr><th scope="row">AOT</th><td>10%</td><td>8.3%</td><td>54.4</td></tr><tr class="ours"><th scope="row">VTC (ours)</th><td>10%</td><td>8.3%</td><td>54.8</td></tr></tbody></table></div><p class="table-note">FLOPs are relative prefilling FLOPs. Average score is the mean accuracy across the four benchmarks; this comparison isolates token reduction from coding distortion.</p></div>
+      </div>
+
+      <div class="efficiency-panel"><div><p class="eyebrow">Computational efficiency</p><h3>About half the total latency.</h3><p>At 10% retention, normalized total latency drops from <strong>6.28 to 3.02</strong>, including compression overhead.</p><p class="small-note">LLaVA-OneVision-7B · 32 frames · vision encoder latency normalized to 1.00</p></div><div class="latency-chart" role="img" aria-label="Full-token baseline latency 6.28: vision encoder 1.00, compression 0.00, LLM 5.28. VTC at 10 percent retention latency 3.02: vision encoder 1.00, compression 0.44, LLM 1.58."><div class="latency-row"><span>Full tokens</span><div class="bar-track"><span class="bar vision" style="--segment:15.9236%"></span><span class="bar llm" style="--segment:84.0764%"></span></div><strong>6.28</strong></div><div class="latency-row"><span>VTC · 10%</span><div class="bar-track"><span class="bar vision" style="--segment:15.9236%"></span><span class="bar codec" style="--segment:7.0064%"></span><span class="bar llm" style="--segment:25.1592%"></span></div><strong>3.02</strong></div><div class="bar-legend"><span><i class="vision"></i>Vision encoder</span><span><i class="codec"></i>Compression</span><span><i class="llm"></i>LLM inference</span></div></div></div>
+    </section>
+
+    <div class="section-tint"><section class="section shell" id="ablations" aria-labelledby="ablations-title">
+      <div class="section-heading"><p class="eyebrow">Ablation studies</p><h2 id="ablations-title">What makes the codec work?</h2></div>
+      <div class="ablation-grid"><article><h3>Feedback improves retention</h3><p>QFR improves all four benchmarks at nearly identical bitrate budgets, connecting temporal importance with quantization fidelity.</p><div class="table-scroll" tabindex="0" role="region" aria-label="Quantization feedback ablation"><table class="compact-table"><caption>LLaVA-OneVision-7B · accuracy (%)</caption><thead><tr><th scope="col">Benchmark</th><th scope="col">w/o QFR</th><th scope="col">w/ QFR</th></tr></thead><tbody><tr><th scope="row">MVBench</th><td>56.48</td><td class="positive">56.63</td></tr><tr><th scope="row">Video-MME</th><td>54.85</td><td class="positive">55.11</td></tr><tr><th scope="row">TUMTraf-QA</th><td>57.10</td><td class="positive">57.14</td></tr><tr><th scope="row">TVBench</th><td>46.81</td><td class="positive">47.01</td></tr></tbody></table></div><p class="table-note">Reported BPP: 0.0289 / 0.0293 / 0.0294 / 0.0290, respectively.</p></article><article><h3>Two quantizers, complementary roles</h3><p>Product quantization improves subspace coding; residual quantization further refines the reconstruction. The full configuration provides the best trade-off.</p><figure class="paper-figure quantization-figure"><button class="image-zoom" type="button" data-zoom="assets/quantization-ablation.png" aria-label="Enlarge the product and residual quantization ablation"><img src="assets/quantization-ablation.png" alt="MVBench rate-distortion ablation comparing residual quantization only, product quantization only, and full dual quantization; the full variant achieves the strongest trade-off." width="822" height="386" loading="lazy"></button><figcaption>MVBench · LLaVA-OneVision-7B</figcaption></figure></article></div>
+    </section></div>
+
+    <section class="section shell citation-section" id="citation" aria-labelledby="citation-title"><div class="section-heading"><p class="eyebrow">Reference</p><h2 id="citation-title">Citation</h2><p>If you find this work useful, please consider citing it.</p></div><div class="citation-box"><div class="citation-top"><span>BibTeX</span><button id="copy-citation" type="button">Copy citation</button></div><pre><code id="bibtex">@inproceedings{sun2027vtc,
+  title     = {Importance-Distortion Optimized Video Token Codec
+               for Efficient Video MLLMs},
+  author    = {Sun, Shaofan and Zhang, Jiahang and Yang, Wenhan
+               and Duan, Ling-Yu and Liu, Jiaying},
+  booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence},
+  year      = {2027}
+}</code></pre><p id="copy-status" class="sr-only" role="status" aria-live="polite"></p></div></section>
+  </main>
+
+  <footer class="site-footer shell"><a class="footer-mark" href="#top">VTC <span>AAAI 2027</span></a><p>Importance-Distortion Optimized Video Token Codec<br><a href="https://carefreesun.github.io/">Shaofan Sun</a> · Peking University</p><a class="back-to-top" href="#top">Back to top</a></footer>
+
+  <dialog id="figure-dialog" aria-labelledby="dialog-caption"><div class="dialog-header"><p id="dialog-caption">Figure detail</p><button id="close-figure" type="button" aria-label="Close enlarged figure">Close <span aria-hidden="true">×</span></button></div><div class="dialog-image-wrap"><img id="enlarged-figure" alt=""></div></dialog>
+</body>
+</html>
