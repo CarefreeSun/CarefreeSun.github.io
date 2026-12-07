@@ -1,7 +1,7 @@
 "use strict";
 
 // Replace an empty value when the corresponding resource becomes public.
-const resourceLinks = { paper: "", supp: "", code: "", arxiv: "" };
+const resourceLinks = { paper: "", supp: "", code: "https://github.com/CarefreeSun/VideoTokenCodec", arxiv: "" };
 document.querySelectorAll("[data-resource]").forEach(link => {
   link.href = resourceLinks[link.dataset.resource] || "./";
 });
